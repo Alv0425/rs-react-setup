@@ -1,10 +1,10 @@
 export type Units = 'metric' | 'imperial';
 export type Status = 'idle' | 'loading' | 'success' | 'error';
 
-export interface weatherData {
+export interface WeatherData {
   tempC: number;
   code: number;
-  windSpeed: number;
+  windSpeedKmh: number;
   humidity: number;
   fetchedAt: number;
 }
@@ -17,7 +17,7 @@ export interface SavedLocation {
   units: Units;
   country?: string;
   admin1?: string;
-  weather?: weatherData;
+  weather?: WeatherData;
   status: Status;
   error?: string;
 }
