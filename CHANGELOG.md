@@ -15,3 +15,35 @@
 - **Decision & justification:** Use type guards “to avoid direct assertions”; accept a missing `results` field as no matches and validate the response-time field “to avoid redundant response checks.”
 - **Concepts explained:** `response.ok` validates HTTP status, not the JSON body; error and success payloads need separate checks; the weather guard must validate nested fields before narrowing to the full response type.
 - **TODO:** Run `pnpm format` and add focused tests for the response guards.
+
+## 2026-12-12 — Choosing saved-location state management
+
+- **Did:** Chose `useReducer` for the saved-locations collection and per-location fetch lifecycle. No implementation yet.
+- **Options considered:** `useState` or `useReducer`, considering consistency of add/remove/refetch updates, expressing each location's lifecycle, and testing update logic independently. Read Feature 4 in `docs/TASK.md` and the Basic and Advanced Hooks sections in `docs/hooks.md`.
+- **Decision & justification:** `useReducer` — “In my view, it is better to use `useReducer` because it allows me to manage state transitions (`idle` → `loading` → `success` or `error`) and simplifies testing.”
+- **Concepts explained:** Compared approaches for coordinating a collection with each location's fetch lifecycle.
+- **TODO:** Sketch the reducer state and actions before implementation.
+
+## 2026-12-12 — Organizing reducer and hook modules
+
+- **Did:** Chose role-based `src/hooks/` and `src/reducers/` folders for the saved-locations hook and reducer. No files created yet.
+- **Options considered:** Colocate both modules in a saved-locations feature folder, or organize them into separate folders by responsibility. Weighed consistency with the existing structure and discoverability.
+- **Decision & justification:** Use role-based folders — “I think a role-based approach will fit the existing structure better and make the files easier to discover and review.”
+- **Concepts explained:** Compared organizing modules by feature with organizing them by role.
+- **TODO:** Sketch the hook/reducer module boundaries before creating the files.
+
+## 2026-12-12 — Shaping reducer state and actions
+
+- **Did:** Chose `SavedLocation[]` as the reducer state and nested action-specific payloads under `data`. No implementation yet.
+- **Options considered:** Use an array directly or wrap it in an object; place action-specific fields beside `type` or under a `data` field. Weighed whether the reducer needs state beyond the locations and how consistent action shapes support type narrowing.
+- **Decision & justification:** Use `SavedLocation[]` because each location has its own state and this avoids an unnecessary wrapper. Nest action data to keep action shapes consistent and make type narrowing clearer.
+- **Concepts explained:** A reducer receives current state and an action and returns the next state; a discriminating `type` lets TypeScript narrow action variants.
+- **TODO:** Define action variants and their data before implementing transitions.
+
+## 2026-12-12 — Adding a clear-all action
+
+- **Did:** Replaced the proposed `SET_LOCATIONS` action with a payload-free `CLEAR_LOCATIONS` action for the planned clear-saved-locations control. Reducer logic is not implemented yet.
+- **Options considered:** Keep `SET_LOCATIONS` for full-list replacement or use an explicit clear action; whether storage initialization needs a separate action depends on the persistence flow.
+- **Decision & justification:** Add `CLEAR_LOCATIONS` for the planned clear button. Deferred deciding on a storage-initialization action until the hook integration is sketched.
+- **Concepts explained:** An action that needs no input data can omit the `data` field.
+- **TODO:** Clarify the fetch-start action name and storage initialization action while sketching the reducer flow.
