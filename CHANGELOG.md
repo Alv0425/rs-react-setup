@@ -47,3 +47,19 @@
 - **Decision & justification:** Add `CLEAR_LOCATIONS` for the planned clear button. Deferred deciding on a storage-initialization action until the hook integration is sketched.
 - **Concepts explained:** An action that needs no input data can omit the `data` field.
 - **TODO:** Clarify the fetch-start action name and storage initialization action while sketching the reducer flow.
+
+## 2026-12-12 — Separating storage from domain state
+
+- **Did:** Chose a generic `useLocalStorage<T>` hook, separate from saved-location reducer logic. The current hook has not yet been refactored.
+- **Options considered:** A reusable generic storage hook composed with domain state logic, or a saved-locations-specific hook that owns both persistence and reducer state. Weighed reuse against keeping the saved-location lifecycle encapsulated.
+- **Decision & justification:** Create a generic `useLocalStorage` hook first — “I'll separate domain logic from storage effects to make it more reusable and flexible.”
+- **Concepts explained:** Storage persistence and reducer state transitions have separate responsibilities.
+- **TODO:** Define validation and error handling for stored JSON and localStorage read/write failures.
+
+## 2026-12-13 — Handling invalid persisted data
+
+- **Did:** Chose to clear invalid stored data and continue with the initial value. The recovery path still needs implementation and verification.
+- **Options considered:** Preserve invalid data and expose a load error, clear it and continue, or defer the recovery behavior. Weighed data preservation against keeping the app usable.
+- **Decision & justification:** Clear invalid stored data and continue with the initial value — “I think this is the more stable behavior.”
+- **Concepts explained:** Parsed JSON needs runtime validation; a type assertion alone cannot verify persisted data.
+- **TODO:** Validate the full `SavedLocation` shape and ensure invalid stored data is handled according to this recovery choice.

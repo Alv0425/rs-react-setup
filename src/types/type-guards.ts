@@ -4,6 +4,7 @@ import type {
   MeteoApiLocationResponse,
   MeteoApiWeatherResponse,
 } from './meteo-api-interfaces';
+import type { SavedLocation } from './saved-data-types';
 
 export function isMeteoApiError(obj: unknown): obj is MeteoApiError {
   if (typeof obj !== 'object' || obj === null) return false;
@@ -88,5 +89,34 @@ export function isMeteoApiWeatherResponse(obj: unknown): obj is MeteoApiWeatherR
   )
     return false;
 
+  return true;
+}
+
+export function isLocationData(obj: unknown): obj is SavedLocation {
+  if (typeof obj !== 'object' || obj === null) return false;
+  if (
+    !hasRequiredProps(obj, {
+      id: 'string',
+      name: 'string',
+      latitude: 'number',
+      longitude: 'number',
+      status: 'string',
+      units: 'string',
+    })
+  )
+    return false;
+
+  if ('country' in obj && typeof obj.country !== 'string') return false;
+  if ('admin1' in obj && typeof obj.admin1 !== 'string') return false;
+
+  return true;
+}
+
+export function isLocationsData(obj: unknown): obj is SavedLocation[] {
+  if (typeof obj !== 'object' || obj === null) return false;
+  if (!Array.isArray(obj)) return false;
+  for (const result of obj) {
+    if (!isLocationData(result)) return false;
+  }
   return true;
 }
