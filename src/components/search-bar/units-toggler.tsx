@@ -19,10 +19,8 @@ export function UnitsToggler({ units, onUnitChange }: UnitsToggleProps) {
         />
         <span className={styles.form__inputTogglerBase}>
           <span className={styles.form__inputTogglerMark} />
-          <span className={styles.form__inputTogglerMetric}>°C</span>
-          <span className={styles.form__inputTogglerImperial}>°F</span>
-          <span className={styles.form__inputTogglerMetricFootnote}>metric</span>
-          <span className={styles.form__inputTogglerImperialFootnote}>imperial</span>
+          <span className={styles.form__inputTogglerMetric}>°C Metric</span>
+          <span className={styles.form__inputTogglerImperial}>°F Imperial</span>
         </span>
       </label>
     </div>

@@ -1,3 +1,9 @@
+import { SearchBar } from './components/search-bar/searchbar';
+import type { MeteoApiLocationData } from './types/meteo-api-interfaces';
+import type { Units } from './types/saved-data-types';
+import './app.css';
+import { useState } from 'react';
+
 /**
  * Placeholder starting point.
  *
@@ -7,14 +13,21 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 export function App() {
+  const [units, setUnits] = useState<Units>('metric');
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <section>
+        <h1>Weather dashboard</h1>
+        <p>Search for a city to see its current weather.</p>
+      </section>
+      <SearchBar
+        units={units}
+        onUnitChange={(newUnits) => setUnits(newUnits)}
+        onSelectLocation={function (location: MeteoApiLocationData): void {
+          console.log(location);
+          throw new Error('Function not implemented.');
+        }}
+      />
     </main>
   );
 }

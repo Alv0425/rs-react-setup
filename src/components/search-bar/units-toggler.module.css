@@ -1,3 +1,11 @@
+:root {
+  --accent-color-text: #1953d8;
+  --inactive-color-text: #4f627b;
+  --border: #d8e1ec;
+  --background-light: #ffffff;
+  --border-light: #d8e1ec;
+}
+
 .form__toggler {
   display: flex;
   align-items: center;
@@ -31,12 +39,12 @@
 .form__inputTogglerBase {
   position: relative;
   display: block;
-  padding: 2px;
-  background-color: #11005b;
-  width: 50px;
-  height: 25px;
+  padding: 5px;
+  background-color: #d8e1ec;
+  border: var(--border) 1px solid;
+  width: 220px;
+  height: 56px;
   border-radius: 7px;
-  transition: background-color 0.2s ease;
   box-sizing: border-box;
 }
 
@@ -44,28 +52,34 @@
   display: block;
   height: 100%;
   width: 50%;
-  background-color: #f4f4f5;
+  background-color: var(--background-light);
+  border: #ccd9ed 1px solid;
   border-radius: 5px;
   transition: transform 0.2s ease;
 }
 
-.form__inputTogglerMetric {
+.form__inputTogglerMetric,
+.form__inputTogglerImperial {
   position: absolute;
-  bottom: 3px;
-  left: 5px;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  top: 0;
+  justify-content: center;
   transition: 0.2s ease;
-  opacity: 1;
+  font-weight: 500;
   font-size: 14px;
 }
 
+.form__inputTogglerMetric {
+  color: var(--accent-color-text);
+}
+
 .form__inputTogglerImperial {
-  position: absolute;
-  right: 6px;
-  bottom: 3px;
-  transition: 0.2s ease;
-  opacity: 0.5;
-  font-size: 14px;
-  color: #dfdfdf;
+  right: 0;
+  color: var(--inactive-color-text);
 }
 
 .form__inputTogglerMetricFootnote,
@@ -76,6 +90,7 @@
   font-size: 11px;
   font-weight: 700;
   color: #11005b;
+  font-weight: 700;
 }
 
 .form__inputTogglerImperialFootnote {
@@ -87,13 +102,11 @@
 }
 
 .form__inputToggler:checked ~ .form__inputTogglerBase .form__inputTogglerImperial {
-  opacity: 1;
-  color: #11005b;
+  color: var(--accent-color-text);
 }
 
 .form__inputToggler:checked ~ .form__inputTogglerBase .form__inputTogglerMetric {
-  opacity: 0.5;
-  color: #dfdfdf;
+  color: var(--inactive-color-text);
 }
 
 .form__inputToggler:checked ~ .form__inputTogglerBase .form__inputTogglerMetricFootnote {
@@ -107,4 +120,11 @@
 .form__inputToggler:focus-visible ~ .form__inputTogglerBase {
   outline: 2px solid #4a90e2;
   outline-offset: 2px;
+}
+
+@media screen and (max-width: 650px) {
+  .form__inputTogglerContainer,
+  .form__inputTogglerBase{
+    width: 100%;
+  }
 }

@@ -1,0 +1,104 @@
+:root {
+  --background-light: #ffffff;
+  --border-light: #d8e1ec;
+  --text-grey: #4f627b;
+  --spinner-color: #1953d8;
+}
+
+.formWrapper {
+  display: flex;
+  margin: 0 auto;
+  max-width: 1440px;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  max-width: 1440px;
+  justify-content: center;
+}
+
+.form__inputWrapper {
+  padding: 6px;
+  margin: 1px;
+  background-color: var(--background-light);
+  border: var(--border-light) 1px solid;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form__input {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  color: var(--text-grey);
+}
+
+.form__input:focus {
+  outline: none;
+  border: 1px solid var(--background-light);
+}
+
+.form__input::placeholder {
+  color: var(--text-grey);
+}
+
+.form__searchButtonWrapper {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.form__searchButton {
+  display: flex;
+  padding: 10px 20px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--background-light);
+  background-color: var(--spinner-color);
+  border-radius: 8px;
+}
+
+.form__searchIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--text-grey);
+}
+
+.form__searchSpinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--spinner-color);
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media screen and (max-width: 650px) {
+  .form {
+    flex-direction: column;
+  }
+}
