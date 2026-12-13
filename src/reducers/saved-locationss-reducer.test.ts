@@ -2,24 +2,24 @@ import { describe, it, expect } from 'vitest';
 import { savedLocationsReducer, type SavedLocationAction } from './saved-locations-reducer';
 import type { SavedLocation, WeatherData } from '../types/saved-data-types';
 
-describe('savedLocationsReducer', () => {
-  const mockLocation: SavedLocation = {
-    id: '34534',
-    name: 'City',
-    latitude: 34.534,
-    longitude: 3.4534,
-    units: 'metric',
-    status: 'loading',
-  };
+const mockLocation: SavedLocation = {
+  id: '34534',
+  name: 'City',
+  latitude: 34.534,
+  longitude: 3.4534,
+  units: 'metric',
+  status: 'loading',
+};
 
-  const mockWeatherData: WeatherData = {
-    tempC: 234324,
-    code: 42,
-    fetchedAt: 4356546663,
-    windSpeedKmh: 234,
-    humidity: 0,
-  };
+const mockWeatherData: WeatherData = {
+  tempC: 234324,
+  code: 42,
+  fetchedAt: 4356546663,
+  windSpeedKmh: 234,
+  humidity: 0,
+};
 
+describe('savedLocationsReducer - adding/removing cities', () => {
   it('should add a new location when handling ADD_LOCATION', () => {
     const initialState: SavedLocation[] = [];
     const action: SavedLocationAction = {
@@ -58,6 +58,17 @@ describe('savedLocationsReducer', () => {
     expect(nextState).toHaveLength(0);
   });
 
+  it('should return an empty array when handling CLEAR_LOCATIONS', () => {
+    const initialState: SavedLocation[] = [mockLocation];
+    const action: SavedLocationAction = { type: 'CLEAR_LOCATIONS' };
+
+    const nextState = savedLocationsReducer(initialState, action);
+
+    expect(nextState).toEqual([]);
+  });
+});
+
+describe('SavedLocationsReducer - changing status of selected location', () => {
   it('should change status to "loading" and clear error on FETCH_WEATHER_START', () => {
     const initialState: SavedLocation[] = [
       { ...mockLocation, status: 'error', error: 'Network error' },
@@ -98,14 +109,5 @@ describe('savedLocationsReducer', () => {
 
     expect(nextState[0].status).toBe('error');
     expect(nextState[0].error).toBe('Failed to fetch weather data');
-  });
-
-  it('should return an empty array when handling CLEAR_LOCATIONS', () => {
-    const initialState: SavedLocation[] = [mockLocation];
-    const action: SavedLocationAction = { type: 'CLEAR_LOCATIONS' };
-
-    const nextState = savedLocationsReducer(initialState, action);
-
-    expect(nextState).toEqual([]);
   });
 });
