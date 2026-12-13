@@ -1,0 +1,59 @@
+:root {
+  --background-light: #ffffff;
+  --border-light: #d8e1ec;
+  --text-dark: #14243a;
+  --text-grey: #4f627b;
+}
+
+.form__locationsList {
+  position: absolute;
+  z-index: 10;
+  width: calc(100% - 10px);
+  top: 100%;
+  left: 0;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  gap: 10px;
+  margin: 5px;
+  border-radius: 5px;
+}
+
+.form__locationsListItem {
+  display: flex;
+  gap: 5px;
+}
+
+.form__locationsListItem {
+  display: flex;
+}
+
+.form__locationListItemButton {
+  display: flex;
+  width: 100%;
+  padding: 5px;
+  flex-direction: column;
+  align-items: start;
+  gap: 5px;
+  border: var(--background-light) solid 1px;
+  border-radius: 5px;
+  background-color: transparent;
+}
+
+.form__locationName {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.form__locationDetails {
+  color: var(--text-grey);
+  font-size: 12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .form__locationListItemButton:hover {
+    border: var(--border-light) solid 1px;
+    cursor: pointer;
+  }
+}

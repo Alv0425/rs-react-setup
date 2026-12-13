@@ -9,12 +9,9 @@
   display: flex;
   margin: 0 auto;
   max-width: 1440px;
+  height: auto;
   width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
 }
 
 .form {
@@ -26,6 +23,7 @@
 }
 
 .form__inputWrapper {
+  position: relative;
   padding: 6px;
   margin: 1px;
   background-color: var(--background-light);
@@ -99,6 +97,6 @@
 
 @media screen and (max-width: 650px) {
   .form {
-    flex-direction: column;
+    flex-direction: column-reverse;
   }
 }

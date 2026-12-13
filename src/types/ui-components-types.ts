@@ -11,3 +11,8 @@ export interface SearchBarProps {
   onUnitChange: (units: Units) => void;
   onSelectLocation: (location: MeteoApiLocationData) => void;
 }
+
+export interface LocationsListProps {
+  locationsSuggestions: MeteoApiLocationData[];
+  onSelectLocation: (location: MeteoApiLocationData) => void;
+}
