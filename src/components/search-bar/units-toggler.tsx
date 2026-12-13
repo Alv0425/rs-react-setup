@@ -10,12 +10,13 @@ export function UnitsToggler({ units, onUnitChange }: UnitsToggleProps) {
 
   return (
     <div className={styles.form__toggler}>
-      <label className={styles.form__inputTogglerContainer} aria-label="Units">
+      <label className={styles.form__inputTogglerContainer}>
         <input
           type="checkbox"
           className={styles.form__inputToggler}
           checked={isChecked}
           onChange={handleChange}
+          aria-label="Units"
         />
         <span className={styles.form__inputTogglerBase}>
           <span className={styles.form__inputTogglerMark} />
