@@ -124,7 +124,7 @@
 
 @media screen and (max-width: 650px) {
   .form__inputTogglerContainer,
-  .form__inputTogglerBase{
+  .form__inputTogglerBase {
     width: 100%;
   }
 }
