@@ -6,7 +6,7 @@ export interface WeatherData {
   code: number;
   windSpeedKmh: number;
   humidity: number;
-  fetchedAt: number;
+  fetchedAt: string;
 }
 
 export interface SavedLocation {

@@ -1,0 +1,118 @@
+:root {
+  --background-color: #122c61;
+  --background-footer: #17346b;
+  --background-icon: #28477f;
+  --text-color-bright: #fff;
+  --text-color-shadow: #dae7ff;
+}
+
+.currentWeather {
+  position: relative;
+  background-color: var(--background-color);
+  display: flex;
+  flex-direction: column;
+  color: var(--text-color-bright);
+  padding: 0;
+  gap: 12px;
+  border-radius: 20px;
+  width: 100%;
+  min-height: 200px;
+  overflow: hidden;
+}
+.currentWeather__header {
+  display: flex;
+  padding: 20px 20px 0px;
+}
+.currentWeather__title {
+  color: var(--text-color-bright);
+  font-size: 11px;
+}
+.currentWeather__body {
+  display: flex;
+  padding: 0px 20px;
+  flex-direction: column;
+}
+.currentWeather__details {
+  display: flex;
+  flex-direction: column;
+}
+.currentWeather__footer {
+  display: flex;
+  padding: 15px 20px;
+  background-color: var(--background-footer);
+  position: relative;
+}
+
+.currentWeather__location {
+  color: var(--text-color-bright);
+}
+.currentWeather__coordinates {
+  color: var(--text-color-shadow);
+  font-size: 10px;
+  padding: 0px 6px;
+}
+.currentWeather__temperature {
+  color: var(--text-color-bright);
+  font-size: 64px;
+  font-weight: 500;
+}
+.currentWeather__weatherCode {
+  color: var(--text-color-bright);
+}
+.currentWeather__windSpeed,
+.currentWeather__humidity {
+  color: var(--text-color-bright);
+  display: flex;
+  gap: 11px;
+}
+
+.currentWeather__bgRings {
+  position: absolute;
+  top: -100px;
+  right: -20px;
+  height: 100%;
+}
+
+.currentWeather__weatherIcon {
+  position: absolute;
+  pointer-events: none;
+  right: 50px;
+  top: 20px;
+  width: 100px;
+}
+
+.currentWeather__rings {
+  height: 400px;
+  width: 400px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.currentWeather__badge {
+  display: flex;
+  padding: 6px;
+  width: 34px;
+  height: 34px;
+  background-color: var(--background-icon);
+  border-radius: 12px;
+}
+
+.currentWeather__badgeIcon {
+  width: 100%;
+  height: 100%;
+}
+
+.currentWeather__badgeInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.currentWeather__badgeLabel {
+  font-size: 12px;
+}
+
+.currentWeather__badgeData {
+  font-size: 16px;
+  font-weight: 500;
+}

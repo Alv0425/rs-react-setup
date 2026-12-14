@@ -3,6 +3,7 @@ import type { MeteoApiLocationData } from './types/meteo-api-interfaces';
 import type { Units } from './types/saved-data-types';
 import './app.css';
 import { useState } from 'react';
+import { ResultsSection } from './components/results-section/results-section';
 
 /**
  * Placeholder starting point.
@@ -28,6 +29,7 @@ export function App() {
           throw new Error('Function not implemented.');
         }}
       />
+      <ResultsSection />
     </main>
   );
 }
