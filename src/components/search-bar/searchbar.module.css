@@ -83,6 +83,12 @@
     color: var(--text-grey);
   }
 
+  .form__searchError {
+    position: absolute;
+    top: 100%;
+    left: 0;
+  }
+
   @media screen and (max-width: 650px) {
     .form {
       flex-direction: column-reverse;

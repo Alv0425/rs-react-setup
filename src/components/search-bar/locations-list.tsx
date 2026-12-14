@@ -3,7 +3,7 @@ import styles from './locations-list.module.css';
 
 export function LocationsList({ locationsSuggestions, onSelectLocation }: LocationsListProps) {
   if (locationsSuggestions.length === 0) {
-    return null;
+    return <div className={styles.form__locationsList}>Nothing found</div>;
   }
 
   return (
@@ -15,7 +15,7 @@ export function LocationsList({ locationsSuggestions, onSelectLocation }: Locati
             onClick={() => onSelectLocation(item)}
           >
             <span className={styles.form__locationName}>{item.name}</span>
-            <span className={styles.form__locationsDetails}>
+            <span className={styles.form__locationDetails}>
               {item.admin1 ? `${item.admin1},   ` : ''}
               {item.country || ''}
             </span>
