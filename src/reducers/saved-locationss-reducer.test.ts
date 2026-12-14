@@ -14,7 +14,7 @@ const mockLocation: SavedLocation = {
 const mockWeatherData: WeatherData = {
   tempC: 234324,
   code: 42,
-  fetchedAt: 4356546663,
+  fetchedAt: '4356546663',
   windSpeedKmh: 234,
   humidity: 0,
 };
