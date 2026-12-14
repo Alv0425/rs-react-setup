@@ -63,3 +63,27 @@
 - **Decision & justification:** Clear invalid stored data and continue with the initial value — “I think this is the more stable behavior.”
 - **Concepts explained:** Parsed JSON needs runtime validation; a type assertion alone cannot verify persisted data.
 - **TODO:** Validate the full `SavedLocation` shape and ensure invalid stored data is handled according to this recovery choice.
+
+## 2026-12-13 — Preparing search-bar layout
+
+- **Did:** Added the search-bar and units-toggler layout, search icon and spinner placeholders, responsive layout styles, units text states, and keyboard focus and button hover styling.
+- **Options considered:** Layout and interaction are being implemented in separate stages; the visual layout was added first, while controlled input and loading behavior remain deferred.
+- **Decision & justification:** Keep layout work separate from interactivity for now — this lets the form structure and visual states be prepared before state and submit behavior are connected.
+- **Concepts explained:** Accessible checkbox and input labels, `:focus-visible` keyboard styling, hover media queries, and responsive stacking for the search controls.
+- **TODO:** Connect controlled search input, form submission, loading state, location selection, and unit behavior; add component tests for the final behavior.
+
+## 2026-12-14 — Extracting location-search logic
+
+- **Did:** Moved location-search state and behavior out of `SearchBar` into the `useLocationSearch` custom hook, using `useDebounce` for delayed requests.
+- **Options considered:** Keep the logic in the component or extract the stateful search workflow into a custom hook; weighed function size and the linter warning against keeping UI and search behavior together.
+- **Decision & justification:** Extract the logic into custom hooks because the functions were getting heavy and the linter warned about their size.
+- **Concepts explained:** A custom hook can group stateful behavior separately from rendering; extraction does not by itself guarantee the hook meets the function-length lint rule.
+- **TODO:** Add focused tests for search behavior, ensure stale requests cannot replace newer results, and decide how to show an empty-results state.
+
+## 2026-12-14 — Cancelling stale location searches
+
+- **Did:** Added an `AbortController` ref to cancel the active location request when the input changes or is cleared, clean up requests when the effect ends, and prevent aborted requests from updating search state.
+- **Options considered:** Cancel obsolete requests with `AbortController` or let them finish and ignore stale results; weighed preventing stale state updates and stopping unnecessary request work.
+- **Decision & justification:** Use `AbortController` to manage stale data — “thinking it might be more rational decision”.
+- **Concepts explained:** Effect cleanup can abort an in-flight fetch; checking the abort signal prevents its completion or error handler from updating state.
+- **TODO:** Add focused tests for cancellation and stale-result behavior.

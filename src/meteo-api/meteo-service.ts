@@ -6,11 +6,16 @@ import {
 } from '../types/type-guards';
 import { METEO_API_ENDPOINTS, METEO_API_WEATHER_DEFAULTS } from './meteo-api-defaults';
 
-export async function fetchLocationData(query: string): Promise<MeteoApiLocationData[]> {
+export async function fetchLocationData(
+  query: string,
+  signal: AbortSignal,
+): Promise<MeteoApiLocationData[]> {
   const queryParams = new URLSearchParams({
     name: query,
   });
-  const response = await fetch(`${METEO_API_ENDPOINTS.SEARCH_LOCATION}?${queryParams.toString()}`);
+  const response = await fetch(`${METEO_API_ENDPOINTS.SEARCH_LOCATION}?${queryParams.toString()}`, {
+    signal,
+  });
 
   if (!response.ok) {
     throw new Error(`Error: ${response.status}`);
