@@ -41,6 +41,18 @@
   background-color: transparent;
 }
 
+.form__locationsListItemError,
+.form__locationsListItemEmpty {
+  color: var(--text-grey);
+  cursor: default;
+  text-align: center;
+  padding: 12px;
+}
+
+.form__locationsListItemError {
+  color: #d9381e;
+}
+
 .form__locationName {
   font-weight: 700;
   color: var(--text-dark);

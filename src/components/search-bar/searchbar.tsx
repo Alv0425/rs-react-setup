@@ -26,10 +26,13 @@ export function SearchBar({ units, onUnitChange, onSelectLocation }: SearchBarPr
     <div className={styles.formWrapper}>
       <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
         <div className={styles.form__inputWrapper}>
-          {showDropdown && suggestions.length > 0 && (
-            <LocationsList locationsSuggestions={suggestions} onSelectLocation={handleSelect} />
+          {showDropdown && (
+            <LocationsList
+              locationsSuggestions={suggestions}
+              searchError={searchError}
+              onSelectLocation={handleSelect}
+            />
           )}
-          {searchError && <div className={styles.form__searchError}>{searchError}</div>}
 
           <SvgIcon url="./src/assets/icons/search.svg" className={styles.form__searchIcon} />
           <input

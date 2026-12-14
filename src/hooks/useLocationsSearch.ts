@@ -35,7 +35,7 @@ export function useLocationSearch() {
       .catch((error: unknown) => {
         if (isAbortError(error)) return;
         if (!abortController.signal.aborted)
-          setState(getState([], false, false, getErrorMsg(error)));
+          setState(getState([], false, true, getErrorMsg(error)));
       });
 
     return () => {

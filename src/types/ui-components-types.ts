@@ -14,5 +14,6 @@ export interface SearchBarProps {
 
 export interface LocationsListProps {
   locationsSuggestions: MeteoApiLocationData[];
+  searchError: string | null;
   onSelectLocation: (location: MeteoApiLocationData) => void;
 }
