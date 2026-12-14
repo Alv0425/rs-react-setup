@@ -36,13 +36,16 @@ export async function fetchLocationData(
 export async function fetchWeatherData(
   latitude: number,
   longitude: number,
+  signal: AbortSignal,
 ): Promise<MeteoApiWeatherResponse> {
   const queryParams = new URLSearchParams({
     latitude: latitude.toString(),
     longitude: longitude.toString(),
     ...METEO_API_WEATHER_DEFAULTS,
   });
-  const response = await fetch(`${METEO_API_ENDPOINTS.GET_WEATHER}?${queryParams.toString()}`);
+  const response = await fetch(`${METEO_API_ENDPOINTS.GET_WEATHER}?${queryParams.toString()}`, {
+    signal,
+  });
 
   if (!response.ok) {
     throw new Error(`Error: ${response.status}`);
