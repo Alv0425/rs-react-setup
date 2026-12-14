@@ -23,7 +23,7 @@ export function SearchBar({ units, onUnitChange, onSelectLocation }: SearchBarPr
   };
 
   return (
-    <div className={styles.formWrapper}>
+    <section className={styles.formWrapper}>
       <form className={styles.form} onSubmit={(e) => e.preventDefault()}>
         <div className={styles.form__inputWrapper}>
           {showDropdown && (
@@ -52,6 +52,6 @@ export function SearchBar({ units, onUnitChange, onSelectLocation }: SearchBarPr
         </div>
         <UnitsToggler units={units} onUnitChange={onUnitChange} />
       </form>
-    </div>
+    </section>
   );
 }
