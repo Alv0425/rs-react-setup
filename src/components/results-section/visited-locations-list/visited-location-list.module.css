@@ -1,0 +1,180 @@
+:root {
+  --background-light: #ffffff;
+  --border-light: #d8e1ec;
+  --text-dark: #14243a;
+  --text-grey: #4f627b;
+  --badge: #eaf1ff;
+  --accent-color: #1953d8;
+}
+
+.results__visitedList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--background-light);
+  border: var(--border-light) 1px solid;
+  border-radius: 20px;
+  padding: 20px;
+  min-width: 300px;
+  max-height: 350px;
+  overflow: auto;
+}
+.results__visitedListHeader {
+  display: flex;
+  gap: 10px;
+  h2 {
+    color: var(--text-dark);
+    font-size: 26px;
+  }
+}
+
+.results__badge {
+  display: flex;
+  padding: 6px;
+  width: 34px;
+  height: 34px;
+  background-color: var(--badge);
+  border-radius: 12px;
+}
+
+.results__badgeIcon {
+  width: 100%;
+  height: 100%;
+}
+.results__locationsList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.locationCard__select {
+  background-color: transparent;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 10px 10px 5px;
+}
+.locationCard {
+  background-color: transparent;
+  border: var(--background-light) 1px solid;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+}
+.locationCard__info {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  height: 100%;
+}
+
+.locationCard__time {
+  font-size: 11px;
+  color: var(--text-grey);
+}
+
+.locationCard__statusBadge {
+  font-size: 11px;
+}
+
+.locationCard__statusBadge.success {
+  color: #34c759;
+}
+
+.locationCard__statusBadge.loading {
+  color: #ff8d28;
+}
+
+.locationCard__statusBadge.error {
+  color: #ff383c;
+}
+.locationCard__name {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text-dark);
+}
+.locationCard__country {
+  font-size: 14px;
+  color: var(--text-grey);
+}
+.locationCard__temperature {
+  font-size: 20px;
+  margin-left: auto;
+}
+.locationCard__controls {
+  display: flex;
+  flex-direction: column;
+}
+.locationCard_removeButton,
+.locationCard_updateButton {
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  height: 34px;
+  width: 34px;
+  border-radius: 10px;
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.locationCard_active {
+  background-color: var(--badge);
+  border: var(--border-light) 1px solid;
+  .locationCard__name {
+    color: var(--accent-color);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .locationCard:hover {
+    border: var(--border-light) 1px solid;
+  }
+  .locationCard_removeButton:hover {
+    color: var(--accent-color);
+  }
+
+  .locationCard_updateButton:hover {
+    svg {
+      fill: var(--accent-color);
+    }
+  }
+}
+
+.location__spinner.error {
+  width: 12px;
+  height: 12px;
+}
+
+.location__spinner.success {
+  width: 12px;
+  height: 12px;
+}
+
+.location__spinner.idle {
+  width: 12px;
+  height: 12px;
+}
+
+.location__spinner.loading {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ff8d28;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

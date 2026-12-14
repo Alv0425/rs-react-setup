@@ -1,45 +1,27 @@
 import type { SavedLocation } from '../../../types/saved-data-types';
-import {
-  formatTemperature,
-  formatWeatherCode,
-  formatWindSpeed,
-} from '../../../utils/data-formatters';
+import { formatWindSpeed } from '../../../utils/data-formatters';
+import { SvgIcon } from '../../../utils/svg-helper';
 import { CardBackground } from './card-background';
+import { CurrentWeatherBody } from './current-weather-body';
 import styles from './current-weather.module.css';
 import { WeatherCardFooterContent } from './footer-content';
 
 interface CurrentWeatherProps {
   weatherData: SavedLocation;
+  onRefreshLocation: (id: string) => void;
 }
 
-export function CurrentWeather({ weatherData }: CurrentWeatherProps) {
+export function CurrentWeather({ weatherData, onRefreshLocation }: CurrentWeatherProps) {
   return (
     <article className={styles.currentWeather}>
       <CardBackground weatherData={weatherData} />
       <div className={styles.currentWeather__header}>
         <div className={styles.currentWeather__title}>CURRENT WEATHER</div>
-      </div>
-      <div className={styles.currentWeather__body}>
-        <div className={styles.currentWeather__details}>
-          <p className={styles.currentWeather__location}>
-            {`${weatherData.name}`}
-            {weatherData.country ? `, ${weatherData.country}` : ''}
-          </p>
-          <p
-            className={styles.currentWeather__coordinates}
-          >{`${weatherData.longitude}, ${weatherData.latitude},`}</p>
-          {weatherData.weather && (
-            <>
-              <p className={styles.currentWeather__temperature}>
-                {formatTemperature(weatherData.weather.tempC, weatherData.units)}
-              </p>
-              <p className={styles.currentWeather__weatherCode}>
-                {formatWeatherCode(weatherData.weather.code)}
-              </p>
-            </>
-          )}
+        <div className={`${styles.currentWeather__statusBadge} ${styles[weatherData.status]}`}>
+          {weatherData.status}
         </div>
       </div>
+      <CurrentWeatherBody weatherData={weatherData} />
       <div className={styles.currentWeather__footer}>
         {weatherData.weather && (
           <WeatherCardFooterContent
@@ -47,6 +29,14 @@ export function CurrentWeather({ weatherData }: CurrentWeatherProps) {
             humidity={`${weatherData.weather.humidity} %`}
           />
         )}
+        <button
+          type={'button'}
+          className={styles.currentWeather__refreshButton}
+          disabled={weatherData.status === 'loading'}
+          onClick={() => onRefreshLocation(weatherData.id)}
+        >
+          <SvgIcon url="./src/assets/icons/update-icon.svg" />
+        </button>
       </div>
     </article>
   );

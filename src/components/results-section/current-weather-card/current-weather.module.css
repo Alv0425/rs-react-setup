@@ -16,20 +16,46 @@
   gap: 12px;
   border-radius: 20px;
   width: 100%;
-  min-height: 200px;
+  min-height: 350px;
   overflow: hidden;
 }
 .currentWeather__header {
   display: flex;
   padding: 20px 20px 0px;
+  justify-content: space-between;
 }
 .currentWeather__title {
   color: var(--text-color-bright);
   font-size: 11px;
 }
+
+.currentWeather__statusBadge {
+  background-color: #28477f;
+  padding: 3px 7px;
+  border-radius: 5px;
+  width: 65px;
+}
+
+.currentWeather__statusBadge.idle {
+  color: var(--text-color-shadow);
+}
+
+.currentWeather__statusBadge.success {
+  color: #34c759;
+}
+
+.currentWeather__statusBadge.loading {
+  color: #ff8d28;
+}
+
+.currentWeather__statusBadge.error {
+  color: #ff383c;
+}
+
 .currentWeather__body {
   display: flex;
   padding: 0px 20px;
+  flex: 1;
   flex-direction: column;
 }
 .currentWeather__details {
@@ -41,6 +67,9 @@
   padding: 15px 20px;
   background-color: var(--background-footer);
   position: relative;
+  width: 100%;
+  min-height: 77px;
+  align-items: center;
 }
 
 .currentWeather__location {
@@ -71,6 +100,13 @@
   top: -100px;
   right: -20px;
   height: 100%;
+}
+
+.currentWeather__weatherUpd {
+  display: flex;
+  flex-direction: column;
+  color: var(--text-color-shadow);
+  font-size: 12px;
 }
 
 .currentWeather__weatherIcon {
@@ -115,4 +151,27 @@
 .currentWeather__badgeData {
   font-size: 16px;
   font-weight: 500;
+}
+
+.currentWeather__refreshButton {
+  display: flex;
+  padding: 6px;
+  width: 35px;
+  height: 35px;
+  background-color: var(--background-icon);
+  border-radius: 12px;
+  margin-left: auto;
+  svg {
+    fill: var(--text-color-shadow);
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .currentWeather__refreshButton:hover {
+    svg {
+      fill: #ff8d28;
+    }
+  }
 }
