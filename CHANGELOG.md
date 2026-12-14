@@ -87,3 +87,11 @@
 - **Decision & justification:** Use `AbortController` to manage stale data — “thinking it might be more rational decision”.
 - **Concepts explained:** Effect cleanup can abort an in-flight fetch; checking the abort signal prevents its completion or error handler from updating state.
 - **TODO:** Add focused tests for cancellation and stale-result behavior.
+
+## 2026-12-15 — Building the results and refetch flow
+
+- **Did:** Created the dashboard results layout, added a `useRefreshLocations` hook for weather refetching with `AbortController` cleanup, and updated the visited-location controls, styling, and semantics.
+- **Options considered:** Keep refetch logic in the component or extract it into a custom hook; cancel obsolete requests or let them finish and ignore stale results.
+- **Decision & justification:** Extract refetching into a custom hook and use `AbortController` — “for preventing stale results conflicts.”
+- **Concepts explained:** An effect can coordinate refetching and abort pending requests during cleanup; separate selection, remove, and refresh controls avoid nested interactive elements.
+- **TODO:** Add focused tests for the refetch lifecycle and cancellation. Stabilize the success/error callbacks passed to `useRefreshLocations` so unrelated renders do not abort and restart pending requests.

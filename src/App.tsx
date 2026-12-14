@@ -7,6 +7,7 @@ import { ResultsSection } from './components/results-section/results-section';
 import { useSavedLocations } from './hooks/useSavedLocations';
 import { useRefreshLocations } from './hooks/useRefreshLocations';
 import { formatLocationData } from './utils/response-data-adapter';
+import { ErrorTestButton } from './components/error-boundary/error-button';
 
 /**
  *  Placeholder  starting  point.
@@ -50,6 +51,7 @@ export function App() {
         <h1>Weather dashboard</h1>
         <p>Search for a city to see its current weather.</p>
       </section>
+      <ErrorTestButton />
       <SearchBar
         units={units}
         onUnitChange={(newUnits) => setUnits(newUnits)}
