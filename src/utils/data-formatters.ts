@@ -24,3 +24,8 @@ export function formatHumidity(humidity: number): string {
 export function formatWeatherCode(weatherCode: number): string {
   return weatherCodes[weatherCode] || 'Unknown weather condition';
 }
+
+export function formatTimestamp(timestamp: string): string {
+  const date = new Date(timestamp);
+  return date.toLocaleString();
+}
