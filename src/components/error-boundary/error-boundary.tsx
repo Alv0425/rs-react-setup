@@ -22,7 +22,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('Uncaught    error    caught    by    ErrorBoundary:', error, errorInfo);
+    console.error('Uncaught error caught by ErrorBoundary:', error, errorInfo);
   }
 
   private handleReset = () => {
@@ -39,7 +39,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         <div className={styles.errorBoundary__container}>
           <h2>Something went wrong =</h2>
           <p className={styles.errorBoundary__message}>
-            {this.state.error?.message || 'An    unexpected    rendering    error    occurred.'}
+            {this.state.error?.message || 'An unexpected rendering error occurred.'}
           </p>
           <button
             type="button"

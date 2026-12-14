@@ -95,3 +95,11 @@
 - **Decision & justification:** Extract refetching into a custom hook and use `AbortController` — “for preventing stale results conflicts.”
 - **Concepts explained:** An effect can coordinate refetching and abort pending requests during cleanup; separate selection, remove, and refresh controls avoid nested interactive elements.
 - **TODO:** Add focused tests for the refetch lifecycle and cancellation. Stabilize the success/error callbacks passed to `useRefreshLocations` so unrelated renders do not abort and restart pending requests.
+
+## 2026-12-15 — Choosing Error Boundary behavior
+
+- **Did:** Kept one `ErrorBoundary` around the whole `App`; its fallback displays the error message and a Reset button, and `componentDidCatch` logs error details. Kept the test-error button in the normal app UI.
+- **Options considered:** A root boundary or a narrower subtree boundary; Reset/retry, reload, or another recovery approach; detailed or generic fallback text and console logging; a test trigger in the app or a dedicated demo area. Weighed what remains available after a failure, what recovery can do, user clarity and privacy, and the task's demonstration requirement. Read `docs/README.md` → Error Boundary.
+- **Decision & justification:** Keep the root boundary because “if we wrap whole app user will see fallback ui with control(button, which will reset rendering).” Keep the error message visible for now because “for now ui represents clear message”; revisit hiding details before build/deployment because “raw error data can confuse users and expose internal application structure.” Keep the test button in the UI because “placing this test button in ui follows task requirements.”
+- **Concepts explained:** Reset clears the boundary's error state and tries rendering children again; it does not fix a persistent error, and remounting the whole `App` may reset its in-memory state.
+- **TODO:** Add focused tests for fallback and reset behavior; revisit production error-message visibility before building and deploying.
