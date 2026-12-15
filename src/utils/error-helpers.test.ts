@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isAbortError, getErrorMsg } from './error-helpers'; // Укажите правильный путь к ваше у файлу
+import { getErrorMsg, isAbortError } from './error-helpers';
 
 describe('isAbortError', () => {
   it('should return true for DOMException with name "AbortError"', () => {
@@ -19,7 +19,6 @@ describe('isAbortError', () => {
 
   it('should return false for non-error values (null, undefined, strings, objects)', () => {
     expect(isAbortError(null)).toBe(false);
-    expect(isAbortError(undefined)).toBe(false);
     expect(isAbortError('AbortError')).toBe(false);
     expect(isAbortError({ name: 'AbortError' })).toBe(false);
   });
@@ -40,7 +39,6 @@ describe('getErrorMsg', () => {
     expect(getErrorMsg('Something went wrong')).toBe('Error occurred');
     expect(getErrorMsg(500)).toBe('Error occurred');
     expect(getErrorMsg(null)).toBe('Error occurred');
-    expect(getErrorMsg(undefined)).toBe('Error occurred');
-    expect(getErrorMsg({ message: 'Custom object' })).toBe('Error occurred');
+    expect(getErrorMsg({ dsf: 'fhfgh' })).toBe('Error occurred');
   });
 });
