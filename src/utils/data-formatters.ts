@@ -18,7 +18,7 @@ export function formatWindSpeed(windSpeedKmh: number, units: Units): string {
 }
 
 export function formatHumidity(humidity: number): string {
-  return `${humidity.toFixed(1)} %`;
+  return `${humidity.toFixed(0)} %`;
 }
 
 export function formatWeatherCode(weatherCode: number): string {
