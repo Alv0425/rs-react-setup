@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { SavedLocation, WeatherData } from '../types/saved-data-types';
 import { fetchWeatherData } from '../meteo-api/meteo-service';
 import { adaptMeteoResponseToWeatherData } from '../utils/response-data-adapter';
+import { isAbortError } from '../utils/error-helpers';
 
 export function useRefreshLocations(
   locations: SavedLocation[],
@@ -21,13 +22,11 @@ export function useRefreshLocations(
 
       try {
         const weatherData = await fetchWeatherData(loc.latitude, loc.longitude, controller.signal);
-
         fetchWeatherSuccess(loc.id, adaptMeteoResponseToWeatherData(weatherData));
       } catch (error) {
-        if (error instanceof DOMException && error.name === 'AbortError') return;
+        if (isAbortError(error)) return;
 
-        const message =
-          error instanceof Error ? error.message : 'Failed    to    update    weather';
+        const message = error instanceof Error ? error.message : 'Failed to update weather';
         fetchWeatherError(loc.id, message);
       }
     });
