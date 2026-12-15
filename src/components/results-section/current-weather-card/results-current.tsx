@@ -35,7 +35,7 @@ export function CurrentWeather({ weatherData, onRefreshLocation }: CurrentWeathe
           disabled={weatherData.status === 'loading'}
           onClick={() => onRefreshLocation(weatherData.id)}
         >
-          <SvgIcon url="./src/assets/icons/update-icon.svg" />
+          <SvgIcon url="#icon-update-icon" />
         </button>
       </div>
     </article>

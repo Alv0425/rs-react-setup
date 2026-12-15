@@ -37,7 +37,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
       return (
         <div className={styles.errorBoundary__container}>
-          <h2>Something went wrong =</h2>
+          <h2>Something went wrong =(</h2>
           <p className={styles.errorBoundary__message}>
             {this.state.error?.message || 'An unexpected rendering error occurred.'}
           </p>

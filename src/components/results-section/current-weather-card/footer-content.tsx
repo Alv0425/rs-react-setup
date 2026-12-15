@@ -11,10 +11,7 @@ export function WeatherCardFooterContent({
     <>
       <p className={styles.currentWeather__windSpeed}>
         <span className={styles.currentWeather__badge}>
-          <SvgIcon
-            url="./src/assets/icons/wind_icon.svg"
-            className={styles.currentWeather__badgeIcon}
-          />
+          <SvgIcon url="#icon-wind_icon" className={styles.currentWeather__badgeIcon} />
         </span>
         <span className={styles.currentWeather__badgeInfo}>
           <span className={styles.currentWeather__badgeLabel}>Wind speed</span>
@@ -23,7 +20,7 @@ export function WeatherCardFooterContent({
       </p>
       <p className={styles.currentWeather__humidity}>
         <span className={styles.currentWeather__badge}>
-          <SvgIcon url="./src/assets/icons/drop.svg" className={styles.currentWeather__badgeIcon} />
+          <SvgIcon url=".#icon-drop" className={styles.currentWeather__badgeIcon} />
         </span>
         <span className={styles.currentWeather__badgeInfo}>
           <span className={styles.currentWeather__badgeLabel}>Humidity</span>

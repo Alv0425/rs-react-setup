@@ -8,7 +8,7 @@ import { useSavedLocations } from './hooks/useSavedLocations';
 import { useRefreshLocations } from './hooks/useRefreshLocations';
 import { formatLocationData } from './utils/response-data-adapter';
 import { ErrorTestButton } from './components/error-boundary/error-button';
-
+import 'virtual:svg-icons-register';
 /**
  *  Placeholder  starting  point.
  *

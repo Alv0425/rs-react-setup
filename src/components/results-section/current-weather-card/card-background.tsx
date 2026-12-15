@@ -6,11 +6,11 @@ export function CardBackground({ weatherData }: { weatherData: SavedLocation }) 
   return (
     <>
       <div className={styles.currentWeather__bgRings}>
-        <SvgIcon url="./src/assets/images/circles.svg" className={styles.currentWeather__rings} />
+        <SvgIcon url="#icon-circles" className={styles.currentWeather__rings} />
       </div>
       {weatherData.weather && (
         <SvgIcon
-          url={`./src/assets/images/weather-codes/${weatherData.weather.code}.svg`}
+          url={`#icon-weather-codes-${weatherData.weather.code}`}
           className={styles.currentWeather__weatherIcon}
         />
       )}

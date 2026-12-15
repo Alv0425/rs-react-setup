@@ -41,7 +41,7 @@ export function VisitedLocationItem({
           disabled={loc.status === 'loading'}
           onClick={() => onRefreshLocation(loc.id)}
         >
-          <SvgIcon url="./src/assets/icons/update-icon.svg" />
+          <SvgIcon url="#icon-update-icon" />
         </button>
       </span>
     </div>

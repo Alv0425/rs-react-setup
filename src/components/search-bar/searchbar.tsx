@@ -34,14 +34,14 @@ export function SearchBar({ units, onUnitChange, onSelectLocation }: SearchBarPr
             />
           )}
 
-          <SvgIcon url="./src/assets/icons/search.svg" className={styles.form__searchIcon} />
+          <SvgIcon url="#icon-search" className={styles.form__searchIcon} />
           <input
             type="text"
             value={query}
             placeholder="Search city..."
             onChange={(e) => handleInputChange(e.target.value)}
             className={styles.form__input}
-            aria-label="Search        city"
+            aria-label="Search city"
           />
           <div className={styles.form__searchButtonWrapper}>
             {isSearching && <span className={styles.form__searchSpinner} />}

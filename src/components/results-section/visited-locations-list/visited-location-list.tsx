@@ -22,10 +22,7 @@ export function VisitedLocationsList({
     <div className={styles.results__visitedList}>
       <div className={styles.results__visitedListHeader}>
         <span className={styles.results__badge}>
-          <SvgIcon
-            url="./src/assets/icons/history-icon.svg"
-            className={styles.results__badgeIcon}
-          />
+          <SvgIcon url="#icon-history-icon" className={styles.results__badgeIcon} />
         </span>
         <h2>Visited locations</h2>
       </div>

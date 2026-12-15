@@ -103,3 +103,11 @@
 - **Decision & justification:** Keep the root boundary because “if we wrap whole app user will see fallback ui with control(button, which will reset rendering).” Keep the error message visible for now because “for now ui represents clear message”; revisit hiding details before build/deployment because “raw error data can confuse users and expose internal application structure.” Keep the test button in the UI because “placing this test button in ui follows task requirements.”
 - **Concepts explained:** Reset clears the boundary's error state and tries rendering children again; it does not fix a persistent error, and remounting the whole `App` may reset its in-memory state.
 - **TODO:** Add focused tests for fallback and reset behavior; revisit production error-message visibility before building and deploying.
+
+## 2026-12-15 — Choosing dynamic SVG handling
+
+- **Did:** Chose `vite-plugin-svg-icons` for SVG access. No plugin or imports changed yet.
+- **Options considered:** Keep direct URL references, use `vite-plugin-svgr` for component imports, or use `vite-plugin-svg-icons` for sprite-based symbol access. Weighed dynamic weather-code icon selection and consistency with the existing `<svg><use href={url} /></svg>` pattern.
+- **Decision & justification:** Use `vite-plugin-svg-icons` — “i will have dynamic access to svgs.”
+- **Concepts explained:** A sprite plugin discovers icons during the Vite build and exposes generated symbols; runtime dynamic access still requires the complete set of symbols and a known symbol-ID naming rule. It is not as simple as runtime-loading arbitrary SVG files without configuring the symbol set.
+- **TODO:** Configure the plugin and migrate icon usage only after confirming the plugin API and package compatibility with Vite 8.
