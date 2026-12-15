@@ -1,0 +1,46 @@
+.errorButton {
+  padding: 5px;
+  border-radius: 5px;
+  margin: 0 auto;
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  color: #ff383c;
+  border: #ff383c 1px solid;
+}
+
+.errorBoundary__container {
+  display: flex;
+  margin: 0 auto;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  h2 {
+    color: #ff383c;
+    font-size: 24px;
+  }
+}
+
+.errorBoundary__message {
+  color: #4f627b;
+}
+
+.errorBoundary__resetButton {
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: #4f627b;
+  border: #4f627b 1px solid;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .errorButton:hover {
+    background-color: #ff383c;
+    color: #fff;
+  }
+  .errorBoundary__resetButton:hover {
+    background-color: #4f627b;
+    color: #fff;
+  }
+}
